@@ -59,6 +59,7 @@ if(MOTOR_BUILD_APP)
   target_link_libraries(MotorFisicasRT PRIVATE motor_fisicas glfw OpenGL::GL)
   if(MSVC)
     target_compile_options(MotorFisicasRT PRIVATE /W3)
+    target_compile_definitions(MotorFisicasRT PRIVATE _CRT_SECURE_NO_WARNINGS)
     # Ejecutable de consola + ventana: la consola muestra los controles y errores.
     set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT MotorFisicasRT)
   else()
