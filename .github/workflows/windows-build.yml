@@ -1,0 +1,34 @@
+# Compila el .exe de Windows automaticamente en cada push.
+# Descargalo en GitHub: pestana "Actions" > ultima ejecucion > "Artifacts" > MotorFisicasRT-Windows
+name: Compilar para Windows
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar (CMake + Visual Studio)
+        run: cmake -S . -B build -A x64
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+
+      - name: Pruebas de la fisica
+        run: build\Release\physics_selftest.exe
+
+      - name: Empaquetar
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item build\Release\MotorFisicasRT.exe dist\
+          Copy-Item README.md dist\LEEME.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MotorFisicasRT-Windows
+          path: dist/
