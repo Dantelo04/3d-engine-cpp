@@ -16,6 +16,26 @@ echo.
 echo  ==== Motor de Fisicas 3D + Ray Tracing ====
 echo.
 
+REM ---------- 0) Comprobar que el ZIP esta descomprimido ----------
+if exist "CMakeLists.txt" if exist "src\main.cpp" goto files_ok
+echo  ************************************************************
+echo   FALTAN LOS ARCHIVOS DEL PROYECTO.
+echo.
+echo   Parece que abriste este archivo DENTRO del ZIP sin descomprimirlo.
+echo   Windows solo copia este .bat a una carpeta temporal y el resto
+echo   del proyecto no esta ahi.
+echo.
+echo   Solucion:
+echo    1. Cierra esta ventana.
+echo    2. Clic derecho sobre el ZIP descargado - "Extraer todo..." - Extraer.
+echo    3. Entra a la carpeta extraida y haz doble clic en EJECUTAR.bat
+echo  ************************************************************
+echo.
+echo   Carpeta actual: %CD%
+pause
+exit /b 1
+:files_ok
+
 REM ---------- 1) CMake ----------
 where cmake >nul 2>nul
 if not errorlevel 1 goto have_cmake

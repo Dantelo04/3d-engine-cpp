@@ -7,10 +7,11 @@ pensado para funcionar en una **GTX 1650** (o cualquier GPU con OpenGL 4.3).
 
 ## ▶ Cómo correrlo en Windows (lo fácil)
 
-1. Descarga el proyecto: botón verde **Code → Download ZIP** en GitHub, y descomprímelo
-   (o `git clone`).
-2. Haz **doble clic en `EJECUTAR.bat`**.
-3. Listo. La primera vez:
+1. Descarga el proyecto: botón verde **Code → Download ZIP** en GitHub.
+2. **Descomprímelo**: clic derecho sobre el ZIP → **Extraer todo...** → Extraer.
+   ⚠ No lo abras directamente desde dentro del ZIP: Windows solo copia el `.bat` y faltarían los demás archivos.
+3. Entra a la carpeta extraída y haz **doble clic en `EJECUTAR.bat`**.
+4. Listo. La primera vez:
    - Si no tienes **CMake** o el **compilador de C++ de Microsoft**, el script los instala solo con `winget`
      (acepta el aviso de permisos de Windows). El compilador pesa ~3 GB y tarda 10–20 minutos **una única vez**.
    - Después compila el programa (1–2 minutos) y lo abre.
